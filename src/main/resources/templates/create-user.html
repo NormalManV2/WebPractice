@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Create User</title>
+</head>
+<body>
+<h1>Create Account</h1>
+<form id="userForm">
+    <label>
+        <input name="username" placeholder="Username" type="text"/>
+    </label>
+    <label>
+        <input name="password" placeholder="Password" type="password"/>
+    </label>
+    <label>
+        <input name="age" placeholder="Age" type="number"/>
+    </label>
+    <button type="submit">Create User</button>
+</form>
+
+<script>
+    const form = document.getElementById('userForm');
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = {
+            username: form.username.value,
+            password: form.password.value,
+            age: parseInt(form.age.value)
+        };
+        const res = await fetch('/api/users/create', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        console.log(result);
+        alert('User created: ' + result.username);
+    });
+</script>
+</body>
+</html>
